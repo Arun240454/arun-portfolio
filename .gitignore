@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.lighthouseci/
+test-results/
+playwright-report/
+blob-report/
+*.log
+.DS_Store
+.env
+.env.*
+experience/node_modules/
+experience/dist/
+experience/stage-a.png
+.cache/
+experience/public/draco/

@@ -1,0 +1,22 @@
+{
+  "name": "snow-wolf-experience",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "igloo.inc-style interactive WebGL experience — snow wolf / ice world (portfolio).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify:a": "node scripts/verify-stage-a.mjs",
+    "postinstall": "node -e \"const f=require('fs'),d='node_modules/three/examples/jsm/libs/draco/gltf/';f.mkdirSync('public/draco',{recursive:true});for(const n of ['draco_decoder.wasm','draco_wasm_wrapper.js'])f.copyFileSync(d+n,'public/draco/'+n)\""
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.29",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

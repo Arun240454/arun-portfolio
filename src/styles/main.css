@@ -1,0 +1,49 @@
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+
+/* Reduced motion: no particles, no transitions beyond instant state changes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .css-snow,
+  .scroll-cue__line {
+    display: none;
+  }
+}
+
+@media print {
+  .scene,
+  .loader,
+  .hud-top,
+  .hud-bottom,
+  .hud-frame,
+  .chapter-nav,
+  .cursor,
+  .css-snow,
+  .hero__fallback,
+  .scroll-cue,
+  .form,
+  .to-top {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .panel,
+  .timeline__card,
+  .card__inner {
+    background: none;
+    box-shadow: none;
+    border-color: #ccc;
+    backdrop-filter: none;
+  }
+}

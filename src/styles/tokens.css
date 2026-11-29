@@ -1,0 +1,73 @@
+/* Design tokens — Arctic night (default) and Daylight themes. */
+:root {
+  color-scheme: dark;
+  --c-bg: #03060f;
+  --c-bg-2: #071026;
+  --c-panel: linear-gradient(160deg, rgb(6 13 30 / 0.78), rgb(4 9 22 / 0.58));
+  --c-panel-solid: rgb(6 12 28 / 0.96);
+  --c-line: rgb(170 215 255 / 0.18);
+  --c-line-strong: rgb(170 215 255 / 0.42);
+  --c-text: #e9f4ff;
+  --c-muted: #a7bad3;
+  --c-ice: #f5fbff;
+  --c-cyan: #7fe6ff;
+  --c-aurora: #5effc1;
+  --c-violet: #b9a6ff;
+  --c-accent-ink: #03101a;
+  --c-focus: #5effc1;
+  --c-error: #ff9db0;
+  --c-success: #7dffc6;
+  --c-snow: #ffffff;
+  --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+  --fs-xl: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  --fs-hero: clamp(2.6rem, 1.2rem + 6.4vw, 7.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --hud-h: 72px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-bg: #d7e6f4;
+  --c-bg-2: #bfd5ea;
+  --c-panel: linear-gradient(160deg, rgb(255 255 255 / 0.86), rgb(240 247 255 / 0.74));
+  --c-panel-solid: rgb(248 252 255 / 0.98);
+  --c-line: rgb(20 50 90 / 0.18);
+  --c-line-strong: rgb(20 50 90 / 0.45);
+  --c-text: #081429;
+  --c-muted: #34465f;
+  --c-ice: #061024;
+  --c-cyan: #005f7c;
+  --c-aurora: #006b45;
+  --c-violet: #5a3dc2;
+  --c-accent-ink: #ffffff;
+  --c-focus: #0b57d0;
+  --c-error: #b3123a;
+  --c-success: #006b45;
+  --shadow: 0 30px 60px -30px rgb(20 40 80 / 0.35);
+}
+
+@media (min-width: 2400px) {
+  :root {
+    font-size: 125%;
+  }
+}

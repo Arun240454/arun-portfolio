@@ -1,0 +1,323 @@
+{
+  "_readme": "All site copy lives here. Any value starting with 'TODO:' or any object with \"placeholder\": true is a placeholder you should replace before launch. Run `npm run check:content` to list every remaining placeholder.",
+  "site": {
+    "url": "https://TODO-your-domain.example",
+    "_urlNote": "TODO: set to your final https origin (no trailing slash). Used for canonical, Open Graph, sitemap.xml, robots.txt and the CNAME file.",
+    "lang": "en",
+    "title": "Arun Singh Chauhan — Solution Architect | Technical Lead",
+    "description": "Arun Singh Chauhan is a Solution Architect and Technical Lead with 13+ years building cloud-native .NET, Angular, Azure and AWS systems and leading AI-driven SDLC adoption.",
+    "ogImage": "/og-image.jpg",
+    "ogImageAlt": "Arun Singh Chauhan — a silver snow wolf on a ridge beneath the aurora",
+    "twitterHandle": "",
+    "themeColor": "#060b1a"
+  },
+  "person": {
+    "name": "Arun Singh Chauhan",
+    "shortName": "Arun",
+    "title": "Solution Architect | Technical Lead",
+    "tagline": "I design calm, resilient systems for noisy, real-world problems — cloud-native .NET and Angular platforms, led with an AI-first engineering practice.",
+    "location": "India",
+    "email": "arunchauhan.2404@gmail.com",
+    "phone": "",
+    "resume": "/resume/Arun-Singh-Chauhan-Resume.pdf",
+    "resumeFileName": "Arun-Singh-Chauhan-Resume.pdf",
+    "links": [
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/arun-sc/", "icon": "linkedin" },
+      { "label": "GitHub", "url": "https://github.com/Arun240454", "icon": "github" },
+      { "label": "Email", "url": "mailto:arunchauhan.2404@gmail.com", "icon": "mail" }
+    ],
+    "currentRole": {
+      "title": "System Analyst",
+      "clientRole": "Solution Architect / Technical Lead",
+      "company": "Hexaware Technologies",
+      "since": "2025-04"
+    }
+  },
+  "nav": [
+    { "id": "about", "label": "About" },
+    { "id": "experience", "label": "Experience" },
+    { "id": "skills", "label": "Skills" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "certifications", "label": "Certifications" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "about": {
+    "heading": "Lead from the front, think like the pack",
+    "paragraphs": [
+      "I'm a Solution Architect and Technical Lead with 13+ years in software — about 12 of them building with Angular and .NET, and the last 5 deep in PostgreSQL and Azure. Today I'm a System Analyst at Hexaware Technologies, working in a client-facing Solution Architect / Technical Lead role: architecture design, HLD/LLD, technical estimation, stakeholder management and engineering governance.",
+      "Most of my recent work is in healthcare revenue-cycle platforms, where reliability and auditability are non-negotiable. I like turning tangled, manual workflows into event-driven services on AWS and Azure, and I've led teams of up to six engineers through that journey.",
+      "Lately I've been leading AI-driven SDLC adoption — integrating AI coding assistants with real governance, review standards and secure-coding guardrails so teams move faster without lowering the bar."
+    ],
+    "stats": [
+      { "value": "13+", "label": "years in software" },
+      { "value": "12", "label": "years Angular & .NET" },
+      { "value": "30–40%", "label": "productivity gain from AI SDLC" },
+      { "value": "6", "label": "engineers led" }
+    ]
+  },
+  "journey": [
+    {
+      "kicker": "Focus",
+      "title": "Calm eyes on noisy systems",
+      "text": "13+ years designing .NET, Angular and cloud platforms that stay steady under real-world load."
+    },
+    {
+      "kicker": "Architecture",
+      "title": "Thousands of moving parts. One clear shape.",
+      "text": "Microservices, events and cloud services organised into something coherent, fast and easy to change."
+    }
+  ],
+  "experience": [
+    {
+      "role": "System Analyst",
+      "clientRole": "Client role: Solution Architect / Technical Lead",
+      "company": "Hexaware Technologies",
+      "location": "India",
+      "start": "2025-04",
+      "end": null,
+      "highlights": [
+        "Led AI SDLC implementation by integrating Augment Code into enterprise development, improving developer productivity by 30–40% and cutting feature development time by 25%.",
+        "Standardized AI-assisted practices for requirements analysis, code generation, refactoring, debugging, documentation and unit testing, reducing repetitive effort by 35%.",
+        "Established governance, review processes and secure-coding standards for AI-generated code — code quality up 20%, review rework down 30% — with 80%+ developer adoption.",
+        "Reduced release cycles from 3 weeks to 2 with Product Owners, QA and DevOps; architecture and code reviews cut production defects by 25%.",
+        "Integrated AI-assisted development into CI/CD, reducing build-to-deployment time by 30%."
+      ],
+      "tags": [".NET Core", "Microservices", "PostgreSQL", "AWS", "Azure", "AI SDLC"]
+    },
+    {
+      "role": "Senior Software Engineer",
+      "company": "R1 RCM Global Pvt. Ltd.",
+      "location": "Noida",
+      "start": "2023-02",
+      "end": "2025-02",
+      "highlights": [
+        "Optimized healthcare Billing and Follow-up services with AWS Lambda, achieving up to 30% performance gains.",
+        "Engineered an Azure Automation Engine (Service Bus, Function Apps, Logic Apps) for denial case management, increasing efficiency by ~40%.",
+        "Initiated a microservices-based Performance Dashboard for the Operations team.",
+        "Built and maintained Jenkins CI/CD pipelines across Dev, Stage, UAT and Production; tuned SQL for 20% faster queries.",
+        "Led a team of 6 developers; interview panelist, code reviewer and KT owner for new joiners."
+      ],
+      "tags": ["AWS Lambda", "Azure Service Bus", "Logic Apps", "Jenkins", "SQL Server"]
+    },
+    {
+      "role": "Application Developer",
+      "company": "TeamLease Digital (Client: TCS – IKEA)",
+      "location": "Bangalore",
+      "start": "2022-02",
+      "end": "2023-01",
+      "highlights": [
+        "Developed microservices-based APIs in a 6-member Scrum team.",
+        "Coordinated testing and validation, contributing to a 15% reduction in system failures."
+      ],
+      "tags": ["Microservices", "REST APIs", "Scrum"]
+    },
+    {
+      "role": "Software Developer",
+      "company": "San Dynamics Technova Pvt. Ltd.",
+      "location": "Noida",
+      "start": "2017-07",
+      "end": "2021-11",
+      "highlights": [
+        "Led development of client web applications, gathering requirements directly from clients and designing tailored solutions.",
+        "Managed client relationships end to end — requirements, planning and user training sessions."
+      ],
+      "tags": ["ASP.NET", "Angular", "Client engagement"]
+    },
+    {
+      "role": "Software Developer",
+      "company": "Cognoid Infotech Pvt. Ltd.",
+      "location": "Noida",
+      "start": "2013-04",
+      "end": "2017-05",
+      "highlights": [
+        "Designed and tested database schemas to improve performance and reliability.",
+        "Prepared data for application import/export and performed manual testing of beta releases."
+      ],
+      "tags": ["SQL", "Database design", "QA"]
+    }
+  ],
+  "skills": {
+    "intro": "Hover, focus or tap a star to see how I use it. Filter by constellation.",
+    "groups": [
+      {
+        "id": "architecture",
+        "label": "Architecture",
+        "skills": [
+          {
+            "name": "Solution Architecture",
+            "level": 5,
+            "note": "End-to-end design, HLD/LLD and technical estimation for client programs."
+          },
+          { "name": "Microservices", "level": 5, "note": "Service decomposition, contracts and resilience patterns." },
+          { "name": "Event-Driven", "level": 4, "note": "Queues, topics and async workflows on Service Bus, SQS and SNS." },
+          { "name": "REST API Design", "level": 5, "note": "Versioned, documented, secure HTTP APIs." },
+          { "name": "AI SDLC", "level": 5, "note": "Governed AI-assisted development with Augment Code, Claude and Cursor." }
+        ]
+      },
+      {
+        "id": "frontend",
+        "label": "Frontend",
+        "skills": [
+          { "name": "Angular", "level": 5, "note": "About 12 years building Angular applications." },
+          { "name": "TypeScript", "level": 4, "note": "Strict, typed front-end codebases." },
+          { "name": "JavaScript", "level": 4, "note": "Modern ES and browser APIs." },
+          { "name": "HTML & CSS", "level": 4, "note": "Accessible, responsive layouts." }
+        ]
+      },
+      {
+        "id": "backend",
+        "label": "Backend",
+        "skills": [
+          { "name": "C#", "level": 5, "note": "Primary language for over a decade." },
+          { "name": ".NET Core", "level": 5, "note": "About 12 years across .NET Framework and .NET Core." },
+          { "name": "ASP.NET Web API", "level": 5, "note": "High-traffic healthcare service APIs." },
+          { "name": "Node.js", "level": 3, "note": "Tooling, serverless functions and integrations." }
+        ]
+      },
+      {
+        "id": "data",
+        "label": "Data",
+        "skills": [
+          { "name": "SQL Server", "level": 5, "note": "Query tuning and schema design; 20% faster queries at R1 RCM." },
+          { "name": "PostgreSQL", "level": 4, "note": "About 5 years in production systems." },
+          { "name": "MySQL", "level": 3, "note": "Line-of-business applications." },
+          { "name": "MongoDB", "level": 3, "note": "Document stores for flexible schemas." },
+          { "name": "OpenSearch", "level": 3, "note": "Full-text search over ingested PDF claims." }
+        ]
+      },
+      {
+        "id": "cloud",
+        "label": "Cloud",
+        "skills": [
+          { "name": "Azure", "level": 5, "note": "About 5 years: Function Apps, Logic Apps, Service Bus, Blob Storage, containers, NSGs." },
+          { "name": "AWS", "level": 4, "note": "Certified Solutions Architect – Associate: EC2, S3, Lambda, SQS, SNS, API Gateway." },
+          { "name": "CI/CD", "level": 4, "note": "Jenkins and GitHub pipelines across four environments." },
+          { "name": "Docker", "level": 4, "note": "Containerized services and local parity." }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "ai-sdlc",
+      "title": "AI-Driven SDLC",
+      "summary": "Rolled out governed AI-assisted engineering across enterprise delivery teams.",
+      "problem": "Developers were spending large amounts of time on repetitive work — boilerplate, documentation and unit tests — and early ad-hoc AI tool use risked inconsistent quality and insecure code.",
+      "approach": "Integrated Augment Code into the development workflow with standard prompts and playbooks for requirements analysis, coding, refactoring, debugging, documentation and testing, plus review gates and secure-coding standards for AI-generated code wired into CI/CD.",
+      "architecture": {
+        "nodes": ["Developer IDE", "AI assistant", "PR + AI review", "CI quality gates", "Release"],
+        "caption": "Every AI-generated change flows through the same review and quality gates as human code."
+      },
+      "stack": ["Augment Code", "Claude", "GitHub", "CI/CD", ".NET Core"],
+      "outcome": "30–40% productivity gain, 25% faster feature delivery, 30% less review rework and 80%+ developer adoption.",
+      "metrics": [
+        { "value": "30–40%", "label": "productivity" },
+        { "value": "80%+", "label": "adoption" }
+      ]
+    },
+    {
+      "id": "automation-engine",
+      "title": "Automation Engine (Mass Update)",
+      "summary": "Azure-based engine that automates healthcare denial case management.",
+      "problem": "Operations teams updated large volumes of denied claims by hand, which was slow, error-prone and hard to audit.",
+      "approach": "Designed a SOLID, message-driven engine: requests land on Azure Service Bus, Function Apps apply validated bulk updates, and Logic Apps orchestrate notifications and exception handling.",
+      "architecture": {
+        "nodes": ["Ops portal", "Service Bus", "Function Apps", "Logic Apps", "Claims DB"],
+        "caption": "Queue-based load levelling keeps bulk updates reliable and retryable."
+      },
+      "stack": ["Azure Service Bus", "Azure Functions", "Logic Apps", "C#", "SQL Server"],
+      "outcome": "Increased denial-management efficiency by ~40%.",
+      "metrics": [{ "value": "~40%", "label": "efficiency" }]
+    },
+    {
+      "id": "performance-dashboard",
+      "title": "Associate Performance Dashboard",
+      "summary": "Automated daily reporting for an operations team that previously relied on manual sheets.",
+      "problem": "Team leads assembled daily performance reports from spreadsheets, costing about an hour every day and limiting how many accounts the team could handle.",
+      "approach": "Built microservices that aggregate activity data through API integrations and serve a live dashboard to the Operations team.",
+      "architecture": {
+        "nodes": ["Source systems", "Ingestion APIs", "Metrics service", "Dashboard UI"],
+        "caption": "Data is pulled automatically; nobody copies numbers by hand."
+      },
+      "stack": [".NET Core", "Microservices", "REST APIs", "Angular", "SQL Server"],
+      "outcome": "Team handled 15–20 more accounts per day and saved about an hour of admin work daily.",
+      "metrics": [
+        { "value": "+15–20", "label": "accounts / day" },
+        { "value": "1 hr", "label": "saved daily" }
+      ]
+    },
+    {
+      "id": "opensearch-claims",
+      "title": "OpenSearch Claim Search",
+      "summary": "Cloud-native search engine for claim numbers inside PDF documents.",
+      "problem": "Finding a claim number inside thousands of PDF files was manual and slow.",
+      "approach": "PDFs uploaded to S3 trigger Lambda functions that extract text and index it in AWS OpenSearch; a web page queries it through API Gateway.",
+      "architecture": {
+        "nodes": ["S3 upload", "Lambda extract", "OpenSearch", "API Gateway", "Search UI"],
+        "caption": "Serverless ingestion means no servers to patch and cost that scales to zero."
+      },
+      "stack": ["AWS S3", "AWS Lambda", "OpenSearch", "API Gateway", "Node.js"],
+      "outcome": "Claim lookups in seconds instead of manual document trawling.",
+      "_outcomeNote": "TODO: add a measured metric (e.g. average lookup time) if you have one.",
+      "metrics": [{ "value": "Serverless", "label": "architecture" }]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect – Associate",
+      "issuer": "Amazon Web Services",
+      "date": "Mar 2025",
+      "expires": "Feb 2028",
+      "url": "",
+      "_urlNote": "TODO: add Credly verification URL"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner (CLF-C02)",
+      "issuer": "Amazon Web Services",
+      "date": "Feb 2025",
+      "expires": "Feb 2028",
+      "url": ""
+    },
+    {
+      "name": "Claude Certified Architect – Foundations",
+      "issuer": "Anthropic",
+      "date": "TODO: issue date",
+      "expires": "",
+      "url": "",
+      "placeholder": true
+    },
+    { "name": "Claude Certified Associate – Foundation (CCAO-F)", "issuer": "Anthropic", "date": "", "expires": "", "url": "" },
+    { "name": "Claude Certified Developer – Foundations (CCDV-F)", "issuer": "Anthropic", "date": "", "expires": "", "url": "" },
+    {
+      "name": "Post Graduate Program in Cloud Computing",
+      "issuer": "TODO: institution",
+      "date": "",
+      "expires": "",
+      "url": "",
+      "placeholder": true
+    }
+  ],
+  "achievements": [
+    "Awarded by R1 RCM in 2023 for completing the DNN decoupling proof of concept.",
+    "Led AI SDLC implementation across engineering teams.",
+    "Led cloud modernization initiatives across enterprise healthcare applications.",
+    "Mentored developers and drove engineering best practices."
+  ],
+  "education": [
+    { "degree": "MCA", "school": "Institute of Management Studies, Noida", "years": "2009 – 2012" },
+    { "degree": "BCA", "school": "Institute of Management Studies, Noida", "years": "2006 – 2009" }
+  ],
+  "contact": {
+    "heading": "Let's build something that holds up in a blizzard",
+    "text": "Open to Solution Architect and Technical Lead conversations, architecture reviews and AI SDLC consulting. I usually reply within two working days.",
+    "form": {
+      "provider": "web3forms",
+      "endpoint": "https://api.web3forms.com/submit",
+      "accessKey": "TODO-web3forms-access-key",
+      "_note": "Set provider to 'web3forms' (needs accessKey) or 'formspree' (set endpoint to https://formspree.io/f/<id>). While the key/endpoint contains TODO the form falls back to opening the visitor's email client."
+    }
+  },
+  "footer": {
+    "text": "Designed and built with Three.js, GSAP and a lot of snow."
+  }
+}

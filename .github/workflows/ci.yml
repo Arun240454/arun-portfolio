@@ -1,0 +1,144 @@
+name: CI / Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 22.x
+  # Set the repository variable DEPLOY_TARGET to "azure" to deploy to Azure Static Web Apps instead of GitHub Pages.
+  # For a GitHub Pages project site (user.github.io/<repo>) without a custom domain, set repository variable BASE_PATH=/<repo>/.
+  BASE_PATH: ${{ vars.BASE_PATH || '/' }}
+
+jobs:
+  quality:
+    name: Lint · Typecheck · Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run check:content
+
+  build:
+    name: Build
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - run: npm run build # includes dist budget + CSP/SRI checks
+      - run: npm run check:links
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, retention-days: 7 }
+
+  e2e:
+    name: E2E (${{ matrix.project }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, mobile-chrome, mobile-safari]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps ${{ contains(matrix.project, 'safari') && 'webkit' || (matrix.project == 'firefox' && 'firefox' || 'chromium') }}
+      - run: npx playwright test --project=${{ matrix.project }}
+        env: { CI: true }
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: 'playwright-report-${{ matrix.project }}', path: playwright-report, retention-days: 7 }
+
+  visual:
+    name: Visual regression
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - run: npx playwright install --with-deps chromium
+      # Baselines are stored per platform. Linux baselines are created on the first CI run (and uploaded as an
+      # artifact to commit); after that, any visual diff fails the build.
+      - run: npx playwright test --project=visual --update-snapshots=missing
+        env: { CI: true }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: visual-snapshots, path: tests/e2e/__screenshots__, retention-days: 14 }
+
+  lighthouse:
+    name: Lighthouse CI (budgets)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - run: npm run lighthouse
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: lighthouse-reports, path: .lighthouseci, retention-days: 14 }
+
+  deploy-pages:
+    name: Deploy → GitHub Pages
+    # GitHub Pages on a private repo needs a paid plan, so this job only runs once the repo is public.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_TARGET != 'azure' && !github.event.repository.private
+    needs: [e2e, visual, lighthouse]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  deploy-azure:
+    name: Deploy → Azure Static Web Apps
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_TARGET == 'azure'
+    needs: [e2e, visual, lighthouse]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist
+          skip_app_build: true
+          output_location: ''

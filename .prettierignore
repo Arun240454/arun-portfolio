@@ -1,0 +1,11 @@
+dist/
+coverage/
+node_modules/
+public/*.svg
+.lighthouseci/
+test-results/
+playwright-report/
+tests/visual.spec.ts-snapshots/
+package-lock.json
+*.md
+experience/
